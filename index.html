@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฐานข้อมูลตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทาง</title>
+  <meta name="description" content="ฐานข้อมูลตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทางสำหรับครู ใช้ค้นหา กรอง ดูความเชื่อมโยง และจัดทำร่างโครงสร้างรายวิชา" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28v5H18zm0 10h20v5H18zm0 10h24v5H18z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 id="siteTitle">ฐานข้อมูลตัวชี้วัดระหว่างทางและตัวชี้วัดปลายทาง</h1>
+      <p id="siteSubtitle">หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช ๒๕๕๑ (ฉบับปรับปรุง พ.ศ. ๒๕๖๐)</p>
+      <div class="header-meta">
+        <span class="source" id="source">กำลังโหลดข้อมูล...</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside aria-label="ตัวกรองข้อมูล">
+      <div class="field">
+        <label for="q">ค้นหารหัสหรือข้อความ</label>
+        <input
+          type="search"
+          id="q"
+          placeholder="เช่น ค 1.1 ป.4 หรือ เศษส่วน"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="subject">กลุ่มสาระการเรียนรู้</label>
+        <select id="subject">
+          <option value="">ทุกกลุ่มสาระ</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="grade">ระดับชั้น</label>
+        <select id="grade">
+          <option value="">ทุกชั้น</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="standard">มาตรฐาน</label>
+        <select id="standard">
+          <option value="">ทุกมาตรฐาน</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="label">ประเภทตัวชี้วัด</span>
+        <div class="seg" role="group" aria-label="ประเภทตัวชี้วัด">
+          <button type="button" data-type="" class="on">ทั้งหมด</button>
+          <button type="button" data-type="ระหว่างทาง">ระหว่างทาง</button>
+          <button type="button" data-type="ปลายทาง">ปลายทาง</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="groupBy">จัดกลุ่มการแสดงผล</label>
+        <select id="groupBy">
+          <option value="standard">ชั้น และมาตรฐาน</option>
+          <option value="group">กลุ่มตัวชี้วัด (ระหว่างทางสู่ปลายทาง)</option>
+          <option value="none">ไม่จัดกลุ่ม</option>
+        </select>
+      </div>
+
+      <button type="button" id="resetBtn" class="btn-outline btn-full">ล้างตัวกรอง</button>
+    </aside>
+
+    <main>
+      <section class="stats" aria-label="สรุปจำนวนตัวชี้วัด">
+        <div class="stat stat-all">
+          <b id="sAll">0</b>
+          <span>ตัวชี้วัดที่พบ</span>
+        </div>
+        <div class="stat stat-between">
+          <b id="sBetween">0</b>
+          <span>ตัวชี้วัดระหว่างทาง</span>
+        </div>
+        <div class="stat stat-final">
+          <b id="sFinal">0</b>
+          <span>ตัวชี้วัดปลายทาง</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="sel-info" id="selInfo">เลือกไว้ 0 รายการ</div>
+          <div class="toolbar-actions">
+            <button type="button" id="selVisible" class="btn-outline">เลือกทั้งหมดที่แสดง</button>
+            <button type="button" id="showSel" class="btn-outline">ดูรายการที่เลือก</button>
+            <button type="button" id="csvVisible" class="btn-outline">ส่งออก CSV (ที่แสดง)</button>
+          </div>
+        </div>
+
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="รายละเอียด">
+    <div class="drawer-head">
+      <div class="drawer-head-spacer"></div>
+      <button type="button" id="closeDrawer" class="btn-outline btn-sm">ปิด</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="org" id="footerOrg">ระบบสาธิตฐานข้อมูลตัวชี้วัด (เวอร์ชัน Mock Up)</div>
+      <div class="dev" id="footerDev">สามารถเชื่อมต่อข้อมูลจริงจาก Google Sheet หรือไฟล์ CSV ผ่านไฟล์ config.js</div>
+      <div class="copy" id="footerCopy">© 2026 ฐานข้อมูลตัวชี้วัดเพื่อการจัดการเรียนรู้ — สร้างเพื่อการศึกษาและการพัฒนาสื่อการสอน</div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
