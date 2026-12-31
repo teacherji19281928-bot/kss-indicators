@@ -168,7 +168,7 @@
       $('siteTitle').textContent = cfg.title;
       document.title = cfg.title;
     }
-    if (cfg.subtitle) $('siteSubtitle').textContent = cfg.subtitle;
+    if (typeof cfg.subtitle === 'string') $('siteSubtitle').textContent = cfg.subtitle;
     if (cfg.footerOrg) $('footerOrg').textContent = cfg.footerOrg;
     if (cfg.footerDev) $('footerDev').textContent = cfg.footerDev;
     if (cfg.footerCopy) $('footerCopy').textContent = cfg.footerCopy;
