@@ -33,7 +33,7 @@ a{color:inherit}
 
 .notice{background:var(--turmeric);color:#2b1d00;font-size:1rem;line-height:1.6;padding:9px 0}
 nav{position:sticky;top:0;z-index:10;background:var(--mangosteen-deep);color:#fff}
-nav .in{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav .in{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scrollbar-width:none}
 nav a{white-space:nowrap;text-decoration:none;padding:13px 0;font-size:1rem;border-bottom:3px solid transparent}
 nav a:hover{border-color:var(--turmeric)}
 
@@ -141,7 +141,7 @@ footer p+p{margin-top:10px}
 <a class="skip" href="#model">ข้ามไปยังเนื้อหา</a>
 <div class="notice"><div class="in">เว็บต้นแบบ (Mock up) การเก็บข้อมูลภาคสนามวางแผนไว้ใน พ.ศ. 2570 จึงยังไม่มีผลการทดลองในเว็บนี้</div></div>
 <nav aria-label="เมนูหลัก"><div class="in">
-  <a href="#model">รูปแบบการนิเทศ</a><a href="#units">หน่วยการเรียนรู้</a><a href="#reflect">สะท้อนสมรรถนะครู</a><a href="#citizen">พลเมืองรักษ์ถิ่น</a><a href="#calendar">ปฏิทิน 16 สัปดาห์</a><a href="#research">เกี่ยวกับงานวิจัย</a>
+  <a href="#model">รูปแบบการนิเทศ</a><a href="#units">หน่วยการเรียนรู้</a><a href="#reflect">สะท้อนสมรรถนะครู</a><a href="#citizen">พลเมืองรักษ์ถิ่น</a><a href="#calendar">ปฏิทิน 16 สัปดาห์</a><a href="#research">เกี่ยวกับงานวิจัย</a><a href="#teacher-works">ผลงานครู</a><a href="#student-works">ผลงานผู้เรียน</a>
 </div></nav>
 
 <main>
@@ -221,6 +221,15 @@ footer p+p{margin-top:10px}
       <li>ความปลอดภัย: แหล่งเรียนรู้นอกสถานที่ รวมบริเวณลำคลองและเชิงเขาในฤดูฝน ผ่านการตรวจและได้รับอนุญาต</li></ul></details>
     <details><summary>ข้อจำกัดที่ผู้อ่านควรทราบ</summary><p>การวิจัยใช้กลุ่มเดียววัดก่อนและหลัง ไม่มีกลุ่มเปรียบเทียบ จึงยืนยันไม่ได้ว่าการเปลี่ยนแปลงเกิดจากรูปแบบเพียงอย่างเดียว กลุ่มทดลองมาจากเครือข่ายเดียวที่เลือกแบบเจาะจง จึงยังสรุปไปถึงครูทั้งเขตพื้นที่ไม่ได้</p></details>
   </div>
+</div></section>
+<section class="s cal" id="teacher-works"><div class="in">
+  <h2>ผลงานครู</h2>
+  <p class="intro">อยู่ระหว่างเตรียมเนื้อหา</p>
+</div></section>
+
+<section class="s" id="student-works"><div class="in">
+  <h2>ผลงานผู้เรียน</h2>
+  <p class="intro">อยู่ระหว่างเตรียมเนื้อหา</p>
 </div></section>
 </main>
 
