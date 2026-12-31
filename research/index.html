@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปแบบการนิเทศ PLC ประวัติศาสตร์ท้องถิ่น ลานสกา</title>
+<meta name="description" content="เว็บต้นแบบนำเสนอรูปแบบการนิเทศโดยใช้กระบวนการชุมชนแห่งการเรียนรู้ทางวิชาชีพ สำหรับครูประวัติศาสตร์ท้องถิ่น อำเภอลานสกา">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235b1f3f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4'%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='24' stroke='%23efb52e'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Trirong:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a2c; --soft:#4d5d5f; --mist:#edf2f0; --line:#c9d4d1; --paper:#fff;
+  --mangosteen:#5b1f3f; --mangosteen-deep:#431530; --turmeric:#efb52e; --leaf:#2d6248;
+  --head:"Trirong","Noto Serif Thai",serif;
+  --body:"IBM Plex Sans Thai Looped","Sarabun","Noto Sans Thai Looped",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.8 var(--body);color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--head);line-height:1.45;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:700;color:var(--mangosteen)}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 16px;z-index:20}
+
+.notice{background:var(--turmeric);color:#2b1d00;font-size:1rem;line-height:1.6;padding:9px 0}
+nav{position:sticky;top:0;z-index:10;background:var(--mangosteen-deep);color:#fff}
+nav .in{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;padding:13px 0;font-size:1rem;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--turmeric)}
+
+.hero{background:var(--mangosteen);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:48px;align-items:center;padding-block:44px 52px}
+h1{font-size:clamp(2.1rem,4.3vw,3.35rem);font-weight:700}
+.lead{margin-top:20px;font-size:1.16rem;max-width:34em}
+.pick{margin-top:30px}
+.pick b{display:block;font-weight:500;margin-bottom:9px}
+.cycles{display:flex;flex-wrap:wrap;gap:10px}
+.cycles button{background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;padding:7px 18px;border-radius:4px}
+.cycles button[aria-pressed=true]{background:var(--turmeric);border-color:var(--turmeric);color:#2b1d00;font-weight:600}
+.cloth{width:100%;height:auto;display:block;overflow:visible}
+.cloth .node{cursor:pointer}
+.cloth .node:focus{outline:none}
+.cloth .node:focus-visible circle{stroke:#fff;stroke-width:6}
+
+.panel{background:var(--mist);border-bottom:1px solid var(--line)}
+.panel .in{padding-block:0 52px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 34px;border-bottom:1px solid var(--line)}
+.steps button{background:none;border:0;border-top:5px solid transparent;text-align:left;padding:17px 14px 15px 0;line-height:1.5;color:var(--soft)}
+.steps button[aria-selected=true]{border-color:var(--mangosteen);color:var(--mangosteen);font-weight:600}
+.detail{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px}
+.detail h2{grid-column:1/-1;font-size:clamp(1.5rem,2.7vw,2rem)}
+dl{margin:0}
+dt{font-weight:600;color:var(--mangosteen);margin-top:16px}
+dt:first-child{margin-top:0}
+dd{margin:0}
+.checks{padding-left:1.3em;margin:4px 0 0}
+.context{border-left:4px solid var(--turmeric);padding-left:24px}
+
+section.s{padding:76px 0}
+.s .intro{max-width:44em;margin-top:12px;color:var(--soft)}
+.unit{display:grid;grid-template-columns:1.5fr 1fr;gap:14px 56px;padding:34px 0;border-top:1px solid var(--line)}
+.units{margin-top:34px;border-bottom:1px solid var(--line)}
+.unit h3{font-size:clamp(1.4rem,2.5vw,1.85rem)}
+.unit .q{margin-top:10px;color:var(--soft)}
+.unit button,.act{background:none;border:0;border-bottom:2px solid var(--turmeric);padding:0 0 1px;margin-top:16px;color:var(--mangosteen);font-weight:600}
+
+.reflect{background:var(--mist)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:48px;margin-top:34px;align-items:start}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font-family:var(--head);font-weight:600;font-size:1.25rem;padding:0;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:9px 0;border-top:1px solid var(--line)}
+.scale{display:flex;gap:6px;flex:none}
+.scale label{position:relative;width:42px;height:42px;display:grid;place-items:center}
+.scale input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.scale span{width:42px;height:42px;display:grid;place-items:center;border:1.5px solid #8b9c98;border-radius:50%;background:#fff;pointer-events:none}
+.scale input:checked+span{background:var(--mangosteen);border-color:var(--mangosteen);color:#fff;font-weight:600}
+.scale input:focus-visible+span{outline:3px solid var(--turmeric);outline-offset:2px}
+.score{position:sticky;top:84px;background:#fff;padding:26px;border:1px solid var(--line)}
+.bar{margin-top:15px;line-height:1.5}
+.bar div:first-child{display:flex;justify-content:space-between;gap:14px;font-size:1rem}
+.track{position:relative;height:12px;background:#dfe7e4;margin-top:6px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--leaf)}
+.track::after{content:"";position:absolute;left:62.75%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.advice{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.small{font-size:1rem;color:var(--soft);line-height:1.7}
+
+.scroll{overflow-x:auto;margin-top:30px}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{text-align:left;vertical-align:top;padding:14px 22px 14px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--mangosteen);border-bottom:2px solid var(--mangosteen);font-weight:600}
+tbody th{font-weight:600}
+.wait{white-space:nowrap;border:1.5px dashed #8b9c98;padding:3px 12px;font-size:1rem;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-top:30px}
+.two h3{color:var(--leaf);margin-bottom:6px}
+.two ol{margin:0;padding-left:1.4em}
+.block{margin-top:58px}
+.cal{background:var(--mist)}
+.weeks{margin:34px 0 0;padding:0;list-style:none}
+.weeks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 40px;align-items:center;border-top:1px solid var(--line);padding:13px 0;line-height:1.6}
+.weeks small{display:block;font-size:1rem;color:var(--soft)}
+.wk{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.wk i{height:26px;background:#dae3e0}
+.wk i.on{background:var(--leaf)}
+.c .wk i.on{background:var(--mangosteen)}
+.nb{white-space:nowrap}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p,details ul{margin:10px 0 0;max-width:46em}
+footer{background:var(--mangosteen-deep);color:#fff;padding:42px 0;font-size:1rem}
+footer p+p{margin-top:10px}
+
+@media(max-width:900px){
+  .hero .in,.detail,.unit,.rgrid,.two{grid-template-columns:minmax(0,1fr);gap:26px}
+  .cloth{max-width:480px;margin-inline:auto}
+  .steps{display:flex;overflow-x:auto}
+  .steps button{min-width:180px}
+  .score{position:static}
+  section.s{padding:56px 0}
+  .weeks li{grid-template-columns:minmax(0,1fr)}.wk i{height:16px}
+}
+@media(max-width:560px){
+  body{font-size:17px}
+  .cloth .lb{display:none}.cloth .no{font-size:42px;transform:translateY(20px)}
+  .row{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.notice,.hero,.panel{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#model">ข้ามไปยังเนื้อหา</a>
+<div class="notice"><div class="in">เว็บต้นแบบ (Mock up) การเก็บข้อมูลภาคสนามวางแผนไว้ใน พ.ศ. 2570 จึงยังไม่มีผลการทดลองในเว็บนี้</div></div>
+<nav aria-label="เมนูหลัก"><div class="in">
+  <a href="#model">รูปแบบการนิเทศ</a><a href="#units">หน่วยการเรียนรู้</a><a href="#reflect">สะท้อนสมรรถนะครู</a><a href="#citizen">พลเมืองรักษ์ถิ่น</a><a href="#calendar">ปฏิทิน 16 สัปดาห์</a><a href="#research">เกี่ยวกับงานวิจัย</a>
+</div></nav>
+
+<main>
+<div class="hero" id="model"><div class="in">
+  <div>
+    <h1>สมรรถนะครูสู่พลเมืองรักษ์ถิ่นของผู้เรียน</h1>
+    <p class="lead">รูปแบบการนิเทศที่ให้ครูประวัติศาสตร์ต่างโรงเรียนในเครือข่ายลานสกาจับทีมกัน ออกแบบบทเรียน เปิดชั้นเรียน และสะท้อนผลร่วมกัน 3 วงรอบ</p>
+    <div class="pick"><b>เลือกวงรอบ แล้วแตะขั้นบนวงเพื่อดูว่าใครทำอะไร</b>
+      <div class="cycles" id="cycles"></div></div>
+  </div>
+  <svg class="cloth" id="cloth" viewBox="0 0 600 600" role="group" aria-label="แผนภาพ 3 วงรอบ วงรอบละ 5 ขั้น"></svg>
+</div></div>
+
+<div class="panel"><div class="in">
+  <div class="steps" id="steps" role="tablist" aria-label="กระบวนการนิเทศ 5 ขั้น"></div>
+  <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+</div></div>
+
+<section class="s"><div class="in">
+  <h2>5 องค์ประกอบของรูปแบบ</h2>
+  <p class="intro">ได้จากการสังเคราะห์องค์ประกอบของรูปแบบ การนิเทศการศึกษา และชุมชนแห่งการเรียนรู้ทางวิชาชีพ ชุดละ 12 แหล่ง แล้วจัดกลุ่มตามหน้าที่</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="ตารางองค์ประกอบ"><table>
+    <thead><tr><th>องค์ประกอบ</th><th>สิ่งที่ทำ</th><th>หลักฐานความสำเร็จ</th></tr></thead>
+    <tbody id="comps"></tbody></table></div>
+</div></section>
+
+<section class="s" id="units" style="padding-top:0"><div class="in">
+  <h2>เริ่มสืบสอบจากเรื่องของลานสกา</h2>
+  <p class="intro">หน่วยตัวอย่าง 3 หน่วยในคู่มือ หน่วยละ 4 ชั่วโมง เรียงจากง่ายไปซับซ้อนตามวงรอบ ครูควรตรวจสอบเนื้อหากับแหล่งข้อมูลในพื้นที่และปรับให้เหมาะกับชั้นก่อนใช้</p>
+  <div class="units" id="unitList"></div>
+</div></section>
+
+<section class="s reflect" id="reflect"><div class="in">
+  <h2>สะท้อนสมรรถนะของตนเอง</h2>
+  <p class="intro">ให้คะแนนพฤติกรรม 20 รายการตามที่ทำอยู่จริง 1 คือน้อยที่สุด 5 คือมากที่สุด คำตอบอยู่ในหน้านี้เท่านั้น ไม่ถูกส่งหรือบันทึก และจะหายเมื่อปิดหน้า</p>
+  <div class="rgrid"><form id="form"></form>
+    <aside class="score" aria-live="polite"><h3>ค่าเฉลี่ยรายองค์ประกอบ</h3><div id="score"></div><div class="advice" id="advice"></div>
+    <button class="act" type="button" id="reset">ล้างคำตอบ</button>
+    <p class="small" style="margin-top:16px">เส้นตั้งคือเกณฑ์ 3.51 (ระดับมาก) เครื่องมือนี้เป็นตัวอย่างสำหรับทบทวนตนเอง ไม่ใช่แบบประเมิน 40 ข้อที่ใช้ในการวิจัย</p></aside>
+  </div>
+</div></section>
+
+<section class="s" id="citizen"><div class="in">
+  <h2>สิ่งที่อยากเห็นในตัวนักเรียน</h2>
+  <p class="intro">ความเป็นพลเมืองรักษ์ถิ่น 4 องค์ประกอบ เริ่มจากรู้จักท้องถิ่น รู้สึกผูกพัน รับผิดชอบ แล้วลงมือทำ</p>
+  <div class="two" id="citizenList"></div>
+</div></section>
+
+<section class="s cal" id="calendar"><div class="in">
+  <h2>ปฏิทิน 16 สัปดาห์</h2>
+  <p class="intro">แผนทดลองใช้ ภาคเรียนที่ 1 ปีการศึกษา 2570 วันที่อาจปรับตามปฏิทินโรงเรียนและวันหยุดราชการ</p>
+  <ol class="weeks" id="weeks"></ol>
+</div></section>
+
+<section class="s" id="research"><div class="in">
+  <h2>เกี่ยวกับงานวิจัย</h2>
+  <p class="intro">การพัฒนารูปแบบการนิเทศโดยใช้กระบวนการชุมชนแห่งการเรียนรู้ทางวิชาชีพ เพื่อเสริมสร้างสมรรถนะครูในการจัดการเรียนรู้ประวัติศาสตร์ท้องถิ่นเชิงสืบสอบที่ส่งเสริมความเป็นพลเมืองรักษ์ถิ่นของนักเรียน ในสังกัดสำนักงานเขตพื้นที่การศึกษาประถมศึกษานครศรีธรรมราช เขต 1</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="ตารางขั้นตอนการวิจัย"><table>
+    <thead><tr><th>ขั้นตอนวิจัยและพัฒนา</th><th>งานหลัก</th><th>ช่วงเวลาตามแผน (พ.ศ. 2570)</th></tr></thead>
+    <tbody>
+    <tr><th>1. ศึกษาความต้องการจำเป็น</th><td>สังเคราะห์เอกสาร สำรวจ และสัมภาษณ์</td><td>มกราคม–มีนาคม</td></tr>
+    <tr><th>2. สร้างและตรวจสอบรูปแบบ</th><td>ยกร่าง ผู้ทรงคุณวุฒิ 9 คนประเมิน 2 รอบ และนำร่อง 3 สัปดาห์</td><td>เมษายน–ต้นมิถุนายน</td></tr>
+    <tr><th>3. ทดลองใช้รูปแบบ</th><td>ครู 26 คน 5 ทีม และนักเรียน 26 ห้อง ใช้รูปแบบ 16 สัปดาห์</td><td>7 มิถุนายน–24 กันยายน</td></tr>
+    <tr><th>4. ประเมินและปรับปรุง</th><td>ครูและผู้บริหาร 45 คนประเมิน แล้วปรับเป็นฉบับสมบูรณ์</td><td>ตุลาคม–ธันวาคม</td></tr>
+    </tbody></table></div>
+
+  <div class="block"><h3>สมมติฐานและเกณฑ์ที่กำหนดไว้ก่อนเก็บข้อมูล</h3>
+  <div class="scroll" style="margin-top:14px" tabindex="0" role="region" aria-label="ตารางสมมติฐาน"><table>
+    <thead><tr><th>สมมติฐาน</th><th>สนับสนุนเมื่อ</th><th>ผล</th></tr></thead><tbody id="hyp"></tbody></table></div></div>
+
+  <div class="block"><h3 style="margin-bottom:16px">ก่อนนำรูปแบบไปใช้</h3>
+    <details><summary>เงื่อนไข 5 ข้อที่ควรตรวจให้ครบ</summary><ul>
+      <li>เวลา: ทีมมีเวลาประชุมประมาณ 240 นาทีต่อวงรอบในตารางงาน</li>
+      <li>ทีม: ทุกทีมมีครูผู้นำและสมาชิก 5–6 คน</li>
+      <li>เนื้อหา: หลักฐานและเรื่องราวท้องถิ่นผ่านการตรวจสอบแล้ว</li>
+      <li>จริยธรรม: ได้รับความยินยอมจากครู ผู้ปกครอง และนักเรียนครบ</li>
+      <li>ความปลอดภัย: แหล่งเรียนรู้นอกสถานที่ รวมบริเวณลำคลองและเชิงเขาในฤดูฝน ผ่านการตรวจและได้รับอนุญาต</li></ul></details>
+    <details><summary>ข้อจำกัดที่ผู้อ่านควรทราบ</summary><p>การวิจัยใช้กลุ่มเดียววัดก่อนและหลัง ไม่มีกลุ่มเปรียบเทียบ จึงยืนยันไม่ได้ว่าการเปลี่ยนแปลงเกิดจากรูปแบบเพียงอย่างเดียว กลุ่มทดลองมาจากเครือข่ายเดียวที่เลือกแบบเจาะจง จึงยังสรุปไปถึงครูทั้งเขตพื้นที่ไม่ได้</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>เรียบเรียงจากร่างรายงานวิจัยบทที่ 1, 3, 4 และ 5</p>
+  <p>เว็บต้นแบบเพื่อการนำเสนอ เนื้อหาอาจเปลี่ยนตามการตรวจสอบของผู้ทรงคุณวุฒิ</p>
+</div></footer>
+
+<script>
+const STEPS=[
+ {n:'วิเคราะห์สภาพปัญหาและความต้องการ',s:['วิเคราะห์'],t:'สัปดาห์ที่ 1 ของวงรอบ ใช้เวลา 60 นาที',k:'ดูผลงานนักเรียน ระบุปัญหา และตั้งเป้าหมาย',o:'ให้ข้อมูลและใช้คำถามแยกสาเหตุ',b:'ให้ข้อมูลและจัดเวลา',
+  c:['ทีมใช้ผลงานหรือผลการประเมินของนักเรียนระบุปัญหา','ครูทุกคนมีข้อมูลในแบบวิเคราะห์ครูรายบุคคล','ทีมกำหนดเป้าหมายของวงรอบที่วัดได้ 1–2 เรื่อง'],r:'ใช้ข้อมูลทั้ง 4 ด้านของพลเมืองรักษ์ถิ่นตั้งเป้าหมาย'},
+ {n:'วางแผนและออกแบบการนิเทศร่วมกัน',s:['วางแผน'],t:'สัปดาห์ที่ 1 ของวงรอบ ใช้เวลา 90 นาที',k:'เลือกเรื่อง หลักฐาน คำถามสำคัญ และเขียนแผน 4 ชั่วโมง',o:'ตรวจความถูกต้องทางวิชาการ',b:'อนุญาตใช้แหล่งเรียนรู้',
+  c:['ทีมร่วมเขียนแผนการจัดการเรียนรู้ 4 ชั่วโมง','แผนใช้หลักฐานหรือแหล่งเรียนรู้ในท้องถิ่น','ทีมกำหนดวันเปิดชั้นเรียนและจุดเน้นการสังเกต'],r:'ความรู้ความเข้าใจเกี่ยวกับท้องถิ่น'},
+ {n:'ปฏิบัติการนิเทศ',s:['ปฏิบัติ'],t:'สัปดาห์ที่ 2 ของวงรอบ คนละ 1 คาบ',k:'เปิดชั้นเรียน 1 คาบจากหน่วย 4 ชั่วโมง และสังเกตนักเรียน',o:'สังเกต ชี้แนะ และเป็นพี่เลี้ยง',b:'ร่วมเปิดชั้นเรียน',
+  c:['ครูทุกคนเปิดชั้นเรียนอย่างน้อย 1 คาบ','ผู้สังเกตบันทึกการเรียนรู้ของนักเรียนตามจุดเน้น','ศึกษานิเทศก์ชี้แนะในชั้นเรียนหรือผ่านคลิป'],r:'ความรู้ความเข้าใจ และความผูกพันกับท้องถิ่น'},
+ {n:'ประเมินและสะท้อนผล',s:['สะท้อนผล'],t:'ภายใน 3 วันทำการหลังเปิดชั้นเรียน ครั้งละ 60 นาที',k:'เจ้าของชั้นเรียนพูดก่อน จากนั้นเพื่อนเสนอหลักฐานที่สังเกตได้',o:'สรุปประเด็นวิชาการ',b:'รับฟังและแก้ปัญหา',
+  c:['ทีมสะท้อนผลภายใน 3 วันทำการ','เจ้าของชั้นเรียนสะท้อนผลก่อนผู้สังเกต','ข้อคิดเห็นอ้างอิงหลักฐานจากชั้นเรียน'],r:'ความผูกพันและความรับผิดชอบต่อท้องถิ่น'},
+ {n:'ปรับปรุงและพัฒนาต่อยอด',s:['ปรับปรุง'],t:'สัปดาห์ที่ 4 ของวงรอบ ใช้เวลา 30 นาที',k:'ปรับแผน นำไปใช้ในคาบที่เหลือ ห้องคู่ขนาน หรือวงรอบถัดไป แล้วบันทึกผล',o:'ช่วยกำหนดประเด็นวงรอบใหม่',b:'ยกย่องและเผยแพร่',
+  c:['ครูปรับแผนตามผลการสะท้อน','ครูนำแผนที่ปรับแล้วไปใช้','ทีมบันทึกแนวปฏิบัติที่ได้ผลและประเด็นของวงรอบใหม่'],r:'การมีส่วนร่วมอนุรักษ์ สืบสาน และพัฒนาท้องถิ่น'}];
+const CYC=[
+ {w:'สัปดาห์ที่ 3–6',st:'ตั้งคำถามและรวบรวมหลักฐาน',te:'ออกแบบคำถามสำคัญและเลือกหลักฐาน',su:'ร่วมสังเกตและชี้แนะใกล้ชิด'},
+ {w:'สัปดาห์ที่ 7–10',st:'ประเมินและตีความหลักฐานหลายชิ้น',te:'ช่วยให้นักเรียนเปรียบเทียบและให้เหตุผล',su:'ให้ทีมนำการนิเทศและดูคลิปการสอน'},
+ {w:'สัปดาห์ที่ 11–14',st:'สร้างข้อสรุป นำเสนอ และทำงานเพื่อท้องถิ่น 1 ชิ้น',te:'ประเมินผลและเชื่อมบทเรียนกับชุมชน',su:'ร่วมสังเกตและสรุปแนวปฏิบัติที่ดี'}];
+const UNITS=[
+ {n:'น้ำท่วมใหญ่กับการฟื้นตัวของชุมชนคีรีวง',q:'เหตุใดชุมชนคีรีวงจึงฟื้นตัวหลังอุทกภัย พ.ศ. 2531 ได้',e:'ข้อมูลชุมชนคีรีวง ภาพถ่ายเก่า ข่าว และคำบอกเล่าของผู้ประสบเหตุ',p:'ใบงานคำถามและตารางหลักฐาน'},
+ {n:'เรือเหนือหายไปจากสายน้ำเพราะอะไร',q:'เหตุใดเรือเหนือจึงลดบทบาทจากการขนส่งมาเหลือเป็นพิธีกรรม',e:'งานวิจัยเรื่องเรือเหนือ แผนที่ลำคลองและถนน และคำบอกเล่าอย่างน้อย 2 คน',p:'ข้อเขียนสรุปสาเหตุ 1 ย่อหน้า'},
+ {n:'อาหารและสวนสมรมเล่าเรื่องลานสกา',q:'อาหารและสวนสมรมบอกอะไรเกี่ยวกับการอยู่ร่วมกับป่าของคนลานสกา และเราจะช่วยสืบทอดได้อย่างไร',e:'บทความทุนมรดกอาหารพื้นถิ่น ตัวอย่างผลผลิต สูตรอาหาร และผู้รู้ในชุมชน',p:'ผลงานเพื่อท้องถิ่น 1 ชิ้นและบันทึกสะท้อนความคิด'}];
+const COMPS=[
+ ['หลักการและวิสัยทัศน์ร่วมในการนิเทศ','ร่วมกำหนดภาพความสำเร็จและข้อตกลงแบบกัลยาณมิตร','สมาชิกทุกคนลงนามและอธิบายข้อตกลงได้'],
+ ['วัตถุประสงค์และเป้าหมายการพัฒนาร่วมกัน','ตั้งเป้าหมายด้านครูและนักเรียนจากข้อมูลจริง','ทุกวงรอบมีเป้าหมายที่วัดได้'],
+ ['กระบวนการนิเทศแบบทีมร่วมแรงร่วมใจ','ร่วมออกแบบ เปิดชั้นเรียน ชี้แนะ และปรับแผน 3 วงรอบ','ครูเปิดชั้นเรียนอย่างน้อยวงรอบละ 1 ครั้ง'],
+ ['การวัดผลและสะท้อนผลการเรียนรู้ร่วมกัน','ใช้เกณฑ์ร่วมและสะท้อนผลจากหลักฐาน','สะท้อนผลทันภายใน 3 วันทำการ'],
+ ['ภาวะผู้นำร่วมและโครงสร้างสนับสนุนการนิเทศ','กระจายบทบาทผู้นำ จัดเวลา ทรัพยากร และเครือข่าย','ทีมมีเวลาพบกันตามปฏิทิน']];
+const COMPET=[
+ {n:'ความรู้ทางประวัติศาสตร์และประวัติศาสตร์ท้องถิ่น',to:[1],i:['เข้าใจธรรมชาติของวิชาและวิธีการทางประวัติศาสตร์','รอบรู้เรื่องราวและบริบทของท้องถิ่น','เชื่อมโยงประวัติศาสตร์ท้องถิ่นกับประวัติศาสตร์ชาติและหลักสูตร','ค้นคว้าและตรวจสอบเนื้อหาก่อนสอน']},
+ {n:'การออกแบบและจัดการเรียนรู้เชิงสืบสอบ',to:[1,2,4],i:['กำหนดเป้าหมายและคำถามสำคัญ','วางลำดับกิจกรรมตามวิธีการทางประวัติศาสตร์','ให้ความช่วยเหลือระหว่างการสืบสอบ','เปิดโอกาสให้อภิปรายและสร้างข้อสรุป']},
+ {n:'การใช้หลักฐาน แหล่งเรียนรู้ และชุมชน',to:[1,2],i:['สำรวจและคัดเลือกแหล่งเรียนรู้ในท้องถิ่น','สอนให้นักเรียนวิเคราะห์หลักฐาน','จัดการเรียนรู้จากสถานที่จริงและผู้รู้','สร้างความร่วมมือกับชุมชน']},
+ {n:'การวัดและประเมินผลการเรียนรู้ทางประวัติศาสตร์',to:[0,3],i:['กำหนดและแจ้งเกณฑ์การประเมิน','ใช้วิธีและเครื่องมือที่หลากหลาย','ให้ข้อมูลย้อนกลับระหว่างเรียน','นำผลไปปรับปรุงการเรียนรู้']},
+ {n:'การพัฒนาตนเองและการร่วมมือทางวิชาชีพ',to:[0,3,4],i:['ประเมินและสะท้อนการสอนของตน','แสวงหาความรู้ทางประวัติศาสตร์และวิธีสอน','ร่วมงานกับเพื่อนครูและผู้นิเทศ','นำผลไปปรับปรุงและแบ่งปัน']}];
+const CIT=[
+ ['ความรู้ความเข้าใจเกี่ยวกับท้องถิ่น',['บอกความเป็นมาของท้องถิ่น','รู้จักบุคคลและสถานที่สำคัญ','เข้าใจวัฒนธรรมและภูมิปัญญา','ค้นคว้าและตรวจสอบข้อมูลท้องถิ่น','เชื่อมโยงท้องถิ่นกับปัจจุบัน']],
+ ['ความรัก ความผูกพัน และความภาคภูมิใจในท้องถิ่น',['สนใจเรื่องราวของท้องถิ่น','เห็นคุณค่าของมรดกท้องถิ่น','รู้สึกเป็นส่วนหนึ่งของชุมชน','แสดงความภาคภูมิใจในท้องถิ่น','เคารพวัฒนธรรมของท้องถิ่นอื่น']],
+ ['ความรับผิดชอบต่อส่วนรวมและท้องถิ่น',['ปฏิบัติตามกติกาของชุมชน','ดูแลสาธารณสมบัติและสิ่งแวดล้อม','เสียสละเพื่อส่วนรวม','เคารพสถานที่และบุคคลในท้องถิ่น','รับผิดชอบต่อข้อมูลที่เผยแพร่']],
+ ['การมีส่วนร่วมในการอนุรักษ์ สืบสาน และพัฒนาท้องถิ่น',['เข้าร่วมกิจกรรมของชุมชน','รวบรวมและดูแลมรดกท้องถิ่น','ฝึกปฏิบัติและถ่ายทอดภูมิปัญญา','สื่อสารเรื่องราวของท้องถิ่น','ร่วมคิดร่วมทำเพื่อพัฒนาท้องถิ่น']]];
+const WEEKS=[[1,1,'ปฐมนิเทศ ทำข้อตกลงร่วม และเก็บข้อมูลก่อนทดลอง','7–11 มิ.ย.'],[2,2,'อบรม 2 วัน ครูสืบสอบเรื่องราวในชุมชนและสำรวจแหล่งเรียนรู้','14–18 มิ.ย.'],[3,6,'วงรอบที่ 1 ตั้งคำถามและรวบรวมหลักฐาน','21 มิ.ย.–16 ก.ค.',1],[7,10,'วงรอบที่ 2 ประเมินและตีความหลักฐาน','19 ก.ค.–13 ส.ค.',1],[11,14,'วงรอบที่ 3 สร้างข้อสรุป นำเสนอ และทำงานเพื่อท้องถิ่น','16 ส.ค.–10 ก.ย.',1],[15,15,'เวทีแลกเปลี่ยนเรียนรู้และนิทรรศการร่วมกับชุมชน','13–17 ก.ย.'],[16,16,'เก็บข้อมูลหลังทดลอง ความพึงพอใจ และสนทนากลุ่ม','20–24 ก.ย.']];
+const HYP=[
+ ['1. รูปแบบและคู่มือมีคุณภาพระดับมากขึ้นไป','ค่าเฉลี่ย ≥ 3.51 และ S.D. ≤ 1.00 ทั้งภาพรวมและรายด้าน'],
+ ['2. ความรู้ของครูหลังใช้สูงกว่าก่อนใช้','p < .05 (ทดสอบทางเดียว)'],
+ ['3. สมรรถนะครูหลังใช้สูงกว่าก่อนใช้','p < .05 จากคะแนนผู้ประเมินภายนอก 2 คน'],
+ ['4. ครูไม่น้อยกว่าร้อยละ 80 มีสมรรถนะระดับมากขึ้นไป','อย่างน้อย 21 จาก 26 คน มีค่าเฉลี่ย ≥ 3.51'],
+ ['5. ความเป็นพลเมืองรักษ์ถิ่นของนักเรียนสูงกว่าก่อนใช้','p < .05 ใช้ห้องเรียน 26 ห้องเป็นหน่วยวิเคราะห์'],
+ ['6. ครูและผู้บริหารพึงพอใจระดับมากขึ้นไป','ค่าเฉลี่ย ≥ 3.51 ทั้งภาพรวมและรายด้าน']];
+
+const $=id=>document.getElementById(id);
+// กันเบราว์เซอร์ตัดบรรทัดกลางคำไทยที่มักถูกตัดผิด
+const KEEP=/ลานสกา|วงรอบ|ท้องถิ่น|ต่อยอด|ข้อตกลง|ร่วมกัน|ผู้ประสบเหตุ|ฟื้นตัว|ตรวจสอบ|คำบอกเล่า|\d+ (?:วงรอบ|ครั้ง|คน|ชิ้น)/g;
+function keep(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);
+  a.forEach(n=>{if(!n.parentElement||n.parentElement.closest('svg,script,style,.nb'))return;const t=n.data;if(!t.match(KEEP))return;
+    const f=document.createDocumentFragment();let p=0;t.replace(KEEP,(m,o)=>{f.append(t.slice(p,o));const e=document.createElement('span');e.className='nb';e.textContent=m;f.append(e);p=o+m.length;return m});f.append(t.slice(p));n.replaceWith(f)})}
+let cyc=0,step=0;
+const R=[112,182,252];
+// วงผ้ามัดย้อม: เส้นกั้นสีหยักไม่เท่ากันแต่คงที่ทุกครั้งที่วาด
+function dye(r,seed,amp){let d='';for(let i=0;i<=180;i++){const a=i/180*2*Math.PI;
+  const q=r+amp*(Math.sin(a*9+seed)*.5+Math.sin(a*17+seed*2.3)*.35+Math.sin(a*31+seed*.7)*.3);
+  d+=(i?'L':'M')+(300+q*Math.cos(a)).toFixed(1)+' '+(300+q*Math.sin(a)).toFixed(1)}return d+'Z'}
+function draw(){
+  let h='';
+  for(let r=30,i=0;r<295;r+=11,i++){const near=Math.min(...R.map(x=>Math.abs(x-r)));
+    h+=`<path d="${dye(r,i*1.7,3+r/40)}" fill="none" stroke="#fff" stroke-opacity="${near<9?.3:.1}" stroke-width="${near<9?5:2.4}"/>`}
+  R.forEach((r,i)=>h+=`<path d="${dye(r,i+4,3)}" fill="none" stroke="${i===cyc?'#efb52e':'#fff'}" stroke-opacity="${i===cyc?1:.55}" stroke-width="${i===cyc?6:2}"/>`);
+  h+=`<circle cx="300" cy="300" r="64" fill="#431530"/><g text-anchor="middle" fill="#fff" font-family="Trirong,serif" font-weight="600"><text x="300" y="294" font-size="23">วงรอบที่</text><text x="300" y="333" font-size="36">${cyc+1}</text></g>`;
+  STEPS.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,x=300+R[cyc]*Math.cos(a),y=300+R[cyc]*Math.sin(a),on=i===step;
+    h+=`<g class="node" role="button" tabindex="0" data-i="${i}" aria-label="ขั้นที่ ${i+1} ${s.n}"><circle cx="${x}" cy="${y}" r="45" fill="${on?'#efb52e':'#fff'}" stroke="#5b1f3f" stroke-width="4"/><g text-anchor="middle" fill="${on?'#2b1d00':'#5b1f3f'}" font-family="IBM Plex Sans Thai Looped,Sarabun,sans-serif" font-weight="600"><text class="no" x="${x}" y="${y-5}" font-size="21">${i+1}</text><text class="lb" x="${x}" y="${y+17}" font-size="16.5">${s.s[0]}</text></g></g>`});
+  $('cloth').innerHTML=h;
+  $('cycles').innerHTML=CYC.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===cyc}">วงรอบที่ ${i+1}</button>`).join('');
+  $('steps').innerHTML=STEPS.map((s,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===step}">${i+1}. ${s.n}</button>`).join('');
+  const s=STEPS[step],c=CYC[cyc];
+  keep($('steps'));
+  $('detail').innerHTML=`<h2>${s.n}</h2>
+   <div><dl><dt>เวลา</dt><dd>${s.t}</dd><dt>ครูและทีม</dt><dd>${s.k}</dd><dt>ศึกษานิเทศก์</dt><dd>${s.o}</dd><dt>ผู้บริหาร</dt><dd>${s.b}</dd><dt>ถือว่าทำครบเมื่อ</dt></dl><ul class="checks">${s.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="context"><h3>จุดเน้นของวงรอบที่ ${cyc+1}</h3><p class="small">${c.w}</p><dl style="margin-top:12px"><dt>งานของนักเรียน</dt><dd>${c.st}</dd><dt>จุดเน้นการพัฒนาครู</dt><dd>${c.te}</dd><dt>บทบาทของศึกษานิเทศก์</dt><dd>${c.su}</dd><dt>ขั้นนี้ส่งถึงนักเรียนด้าน</dt><dd>${s.r}</dd></dl></div>`;keep($('detail'));
+}
+function setStep(i,where){step=+i;draw();if(where){const b=document.querySelector(where+`[data-i="${i}"]`);b&&b.focus({preventScroll:true})}}
+$('cloth').addEventListener('click',e=>{const n=e.target.closest('.node');n&&setStep(n.dataset.i)});
+$('cloth').addEventListener('keydown',e=>{const n=e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setStep(n.dataset.i,'#cloth .node')}});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');b&&setStep(b.dataset.i,'#steps button')});
+$('steps').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:4}[e.key];if(d){e.preventDefault();setStep((step+d)%5,'#steps button')}});
+$('cycles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cyc=+b.dataset.c;draw();document.querySelector(`#cycles [data-c="${cyc}"]`).focus()}});
+
+$('comps').innerHTML=COMPS.map((c,i)=>`<tr><th>${i+1}. ${c[0]}</th><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+$('unitList').innerHTML=UNITS.map((u,i)=>`<article class="unit"><div><h3>${u.n}</h3><p class="q">${u.q}</p><button type="button" data-u="${i}">ดูวงรอบที่ ${i+1} ที่ใช้หน่วยนี้</button></div><dl><dt>หลักฐานหลัก</dt><dd>${u.e}</dd><dt>ผลงานนักเรียน</dt><dd>${u.p}</dd></dl></article>`).join('');
+$('unitList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cyc=+b.dataset.u;step=1;draw();$('model').scrollIntoView()}});
+$('citizenList').innerHTML=CIT.map((c,i)=>`<div><h3>${i+1}. ${c[0]}</h3><ul class="checks">${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('weeks').innerHTML=WEEKS.map(w=>`<li class="${w[4]?'c':''}"><div>${w[2]}<small>สัปดาห์ที่ ${w[0]===w[1]?w[0]:w[0]+'–'+w[1]} (${w[3]})</small></div><div class="wk" aria-hidden="true">${Array.from({length:16},(_,k)=>`<i class="${k+1>=w[0]&&k+1<=w[1]?'on':''}"></i>`).join('')}</div></li>`).join('');
+$('hyp').innerHTML=HYP.map(h=>`<tr><th>${h[0]}</th><td>${h[1]}</td><td><span class="wait">รอข้อมูลจริง</span></td></tr>`).join('');
+
+$('form').innerHTML=COMPET.map((c,i)=>`<fieldset><legend>${i+1}. ${c.n}</legend>${c.i.map((t,j)=>`<div class="row" role="radiogroup" aria-label="${t}"><span>${t}</span><div class="scale">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="q${i}_${j}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join('')}</div></div>`).join('')}</fieldset>`).join('');
+const level=m=>m>=4.51?'มากที่สุด':m>=3.51?'มาก':m>=2.51?'ปานกลาง':m>=1.51?'น้อย':'น้อยที่สุด';
+function calc(){score();keep($('score'));keep($('advice'))}
+function score(){
+  const f=new FormData($('form'));let done=0;
+  const m=COMPET.map((c,i)=>{const v=c.i.map((_,j)=>+f.get(`q${i}_${j}`)).filter(Boolean);done+=v.length;return v.length===4?v.reduce((a,b)=>a+b)/4:null});
+  $('score').innerHTML=COMPET.map((c,i)=>`<div class="bar"><div><span>${c.n}</span><b>${m[i]===null?'–':m[i].toFixed(2)}</b></div><div class="track"><i style="width:${m[i]===null?0:(m[i]-1)/4*100}%"></i></div></div>`).join('');
+  if(done<20){$('advice').innerHTML=`ตอบแล้ว ${done} จาก 20 รายการ ตอบให้ครบเพื่อดูว่าควรเริ่มพัฒนาจากขั้นใด`;return}
+  const all=m.reduce((a,b)=>a+b)/5,lo=Math.min(...m),low=COMPET.filter((_,i)=>m[i]===lo);
+  if(low.length===5){$('advice').innerHTML=`<p>ภาพรวม <b>${all.toFixed(2)}</b> ระดับ${level(all)} ทุกองค์ประกอบได้เท่ากัน ลองชวนเพื่อนครูช่วยสังเกตชั้นเรียนเพื่อหาจุดที่ควรพัฒนา</p>`;return}
+  const st=[...new Set(low.flatMap(c=>c.to))].sort();
+  $('advice').innerHTML=`<p>ภาพรวม <b>${all.toFixed(2)}</b> ระดับ${level(all)}</p><p>ควรเริ่มจาก${low.map(c=>c.n).join(' และ')} ซึ่งรูปแบบพัฒนาผ่านขั้นต่อไปนี้</p>${st.map(i=>`<button type="button" class="act" data-go="${i}" style="display:block;text-align:left">ขั้นที่ ${i+1} ${STEPS[i].n}</button>`).join('')}`;
+}
+$('form').addEventListener('change',calc);
+$('reset').addEventListener('click',()=>{$('form').reset();calc()});
+$('advice').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){step=+b.dataset.go;draw();$('steps').scrollIntoView()}});
+draw();calc();keep(document.body);
+</script>
+</body>
+</html>
