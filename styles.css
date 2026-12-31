@@ -101,6 +101,14 @@ header p {
   color: rgba(255, 255, 255, 0.92);
 }
 
+header p:empty {
+  display: none;
+}
+
+header h1 {
+  margin: 0 0 10px;
+}
+
 .header-meta {
   display: flex;
   flex-wrap: wrap;
